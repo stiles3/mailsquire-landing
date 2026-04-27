@@ -23,6 +23,8 @@ import {
 } from "lucide-react";
 
 function Home() {
+  const appUrl = import.meta.env.VITE_MQ_FRONTEND_URL || "http://localhost:5173";
+
   return (
     <div className="min-h-screen bg-[var(--surface)]">
       {/* Hero Section */}
@@ -247,11 +249,14 @@ function Home() {
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10">
             <Button
+              asChild
               size="lg"
               className="group bg-[var(--surface)] text-[var(--text-primary)] hover:bg-[color-mix(in_srgb,var(--surface)_90%,transparent)] px-8 py-6 text-base font-semibold rounded-xl shadow-lg"
             >
-              Start Building Free
-              <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+              <a href={appUrl}>
+                Start Building Free
+                <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+              </a>
             </Button>
             <Button
               variant="outline"

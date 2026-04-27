@@ -28,3 +28,13 @@ export default {
 - Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
 - Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
 - Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+
+## Environment Variables
+
+Create a `.env` file (or copy `.env.example`) and set:
+
+```bash
+VITE_MQ_FRONTEND_URL=http://localhost:5173
+```
+
+This URL is used by the landing page "Start Building Free" / "Get Started" buttons to redirect users into the main MailSquire frontend app.

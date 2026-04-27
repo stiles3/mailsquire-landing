@@ -9,6 +9,8 @@ import {
 } from "lucide-react";
 
 const HeroSection = () => {
+  const appUrl = import.meta.env.VITE_MQ_FRONTEND_URL || "http://localhost:5173";
+
   return (
     <div className="relative min-h-screen bg-[var(--surface)] overflow-hidden grain">
       {/* Dot grid background */}
@@ -58,11 +60,14 @@ const HeroSection = () => {
           {/* CTAs */}
           <div className="animate-reveal delay-4 flex flex-col sm:flex-row gap-4 mt-12">
             <Button
+              asChild
               size="lg"
               className="group bg-[var(--text-primary)] hover:bg-[color-mix(in_srgb,var(--text-primary)_90%,transparent)] text-[var(--surface)] px-8 py-6 text-base font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
             >
-              Start Building Free
-              <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+              <a href={appUrl}>
+                Start Building Free
+                <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+              </a>
             </Button>
             <Button
               variant="outline"
